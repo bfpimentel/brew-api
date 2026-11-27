@@ -24,7 +24,7 @@ Homebrew::API.with_no_api_env do
   latest_macos = MacOSVersion.new(HOMEBREW_MACOS_NEWEST_SUPPORTED).to_sym
   Homebrew::SimulateSystem.with(os: latest_macos, arch: :arm) do
     tap.cask_files.each do |path|
-      cask = Cask::CaskLoader.load(path)
+      cask = Cask::CaskLoader.from_tap_path(path)
       json = JSON.pretty_generate(cask.to_hash_with_variations)
 
       IO.write("_data/cask/#{cask.token}.json", "#{json}\n")
