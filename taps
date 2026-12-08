@@ -2,7 +2,7 @@
 
 TAPS=(
     homebrew/cask
-    nikitabobko/tap
     bfpimentel/tap
+    nikitabobko/tap
     notprotonnot/notproton
 )
